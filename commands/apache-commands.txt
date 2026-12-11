@@ -1,14 +1,20 @@
-<VirtualHost *: 80>
-    ServerName www.site1.com
-    Documentroot /var/www/site1
+# Apache installation
+sudo dnf install httpd -y
 
-    <Directory /var/www/site1>
-        Require all granted
-    </Directory>
-</VirtualHost>
+# Start Apache
+sudo systemctl start httpd
 
-<VirtualHost *: 80>
-    Servername www.site2.com
-    DocumentRoot /var/www/site2
+# Enable Apache
+sudo systemctl enable httpd
 
-    <Directory /var/www/site2>
+# Check Apache status
+sudo systemctl status httpd
+
+# Test configuration
+sudo apachectl configtest
+
+# Restart Apache
+sudo systemctl restart httpd
+
+# Check listening ports
+sudo ss -tulpn | grep :80
