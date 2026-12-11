@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueWave Store — Welcome</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --blue: #1d63b8;
+      --blue-hover: #144b8d;
+      --sky: #e8f1fc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --white: #ffffff;
+      --border: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--white);
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .cart-btn {
+      background: var(--sky);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .cart-btn:hover {
+      background: #d7e8fb;
+    }
+
+    /* Hero Welcome Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: var(--white);
+      padding: 4.5rem 1.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--navy);
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: var(--white);
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .promo-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 1.75rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .promo-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-card p {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .promo-code {
+      display: inline-block;
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      color: var(--navy);
+    }
+
+    .section-header a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Perks Strip */
+    .perks {
+      background: var(--sky);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .perks-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      text-align: center;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--white);
+    }
+
+    .thumb {
+      height: 160px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .price {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .add-btn {
+      width: 100%;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero-inner,
+      .products-grid,
+      .perks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#" class="logo">Blue<span>Wave</span></a>
+      <ul class="nav-links">
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#offers">Offers</a></li>
+      </ul>
+      <button class="cart-btn" id="cartBtn">Cart (0)</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">New Season Collection</span>
+        <h1>Welcome to everyday essentials made better.</h1>
+        <p>Discover clean, reliable gear and daily upgrades with fast delivery, easy returns, and member-only perks.</p>
+        <div class="hero-actions">
+          <a href="#featured" class="btn-primary">Shop Bestsellers</a>
+          <a href="#offers" class="btn-secondary">View Welcome Deal</a>
+        </div>
+      </div>
+
+      <div class="promo-card" id="offers">
+        <h2>First-Order Welcome Offer</h2>
+        <p>Get 15% off your first cart when you use this code at checkout.</p>
+        <span class="promo-code">WELCOME15</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="perks">
+    <div class="perks-grid">
+      <div>Free Shipping Over ₹999</div>
+      <div>30-Day Hassle-Free Returns</div>
+      <div>Secure Checkout & Support</div>
+    </div>
+  </div>
+
+  <main class="section" id="featured">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <a href="#">Explore all</a>
+    </div>
+
+    <div class="products-grid">
+      <article class="card">
+        <div>
+          <div class="thumb">Desk &amp; Tech</div>
+          <h3>Minimalist Desk Lamp</h3>
+          <p class="price">₹1,499</p>
+        </div>
+        <button class="add-btn" data-name="Minimalist Desk Lamp">Add to Cart</button>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="thumb">Travel &amp; Carry</div>
+          <h3>Everyday Insulated Flask</h3>
+          <p class="price">₹899</p>
+        </div>
+        <button class="add-btn" data-name="Everyday Insulated Flask">Add to Cart</button>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="thumb">Home &amp; Living</div>
+          <h3>Woven Throw Blanket</h3>
+          <p class="price">₹1,799</p>
+        </div>
+        <button class="add-btn" data-name="Woven Throw Blanket">Add to Cart</button>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    let count = 0;
+    const cartBtn = document.getElementById("cartBtn");
+    document.querySelectorAll(".add-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        count += 1;
+        cartBtn.textContent = `Cart (${count})`;
+      });
+    });
+  </script>
+</body>
+</html>
